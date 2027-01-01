@@ -558,3 +558,151 @@ body{overflow:hidden}
   .achievement-stats-heading{margin-bottom:3px}
   .achievement-stat{padding-top:4px;padding-bottom:4px}
 }
+
+/* ──────────────────────────────────────────────────────────────
+   Mobile-only experience (< 768px) — Desktop >= 768px untouched
+   ────────────────────────────────────────────────────────────── */
+.mobile-nav-bar,.mobile-nav-backdrop,.mobile-nav-drawer{display:none}
+
+@media(max-width:767px){
+  html,body{width:100% !important;max-width:100% !important;height:auto !important;min-height:100%;overflow-x:hidden !important;overflow-y:auto !important}
+  html{scroll-padding-top:76px}
+  .app-shell{height:auto !important;min-height:100dvh;width:100% !important;max-width:100% !important;overflow-x:clip !important;overflow-y:visible !important}
+  .deck-viewport{flex:none !important;height:auto !important;width:100% !important;overflow:visible !important}
+  .deck-track{display:flex !important;flex-direction:column !important;width:100% !important;height:auto !important;transform:none !important;transition:none !important}
+  .deck-panel{flex:none !important;width:100% !important;height:auto !important;overflow:visible !important}
+  .deck-panel>.alt{height:auto !important;min-height:0 !important;margin:0 !important;overflow:visible !important}
+  .deck-panel section{height:auto !important;min-height:0 !important;justify-content:flex-start !important;overflow:visible !important}
+  .deck-side-nav,.deck-page-controls,.slide-controls,#cur{display:none !important}
+
+  /* Fast mobile intro skip button */
+  #isk{right:50%;bottom:max(6vh,28px);min-height:44px;padding:12px 24px;font-size:13px;transform:translateX(50%);white-space:nowrap}
+
+  /* Mobile fixed top bar & hamburger drawer */
+  .deck-navbar{position:fixed !important;top:env(safe-area-inset-top,0px) !important;left:0 !important;right:0 !important;z-index:60 !important;height:64px !important;padding:0 16px !important;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:color-mix(in srgb,var(--bg) 92%,transparent) !important;backdrop-filter:blur(14px)}
+  .deck-navbar .nav-inner{display:none !important}
+  .mobile-nav-bar{display:flex;align-items:center;justify-content:space-between;width:100%;height:64px}
+  .mobile-nav-bar .l{font-size:20px;font-weight:800;letter-spacing:.04em}
+  .mobile-nav-actions{display:flex;align-items:center;gap:8px}
+  .mobile-nav-actions .theme-toggle{width:40px;height:40px}
+  .mobile-nav-actions .theme-toggle svg{width:21px;height:21px}
+  .mobile-nav-actions .nav-cv{min-width:52px;min-height:40px;padding:8px 14px;font-size:13px;border-radius:10px}
+  .mobile-menu-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+  .mobile-menu-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .mobile-nav-backdrop{position:fixed;inset:0;z-index:58;display:block;border:0;background:color-mix(in srgb,var(--ink) 28%,transparent);backdrop-filter:blur(2px)}
+  .mobile-nav-drawer{position:fixed;top:calc(68px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:62;display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 24px 60px -24px color-mix(in srgb,var(--ink) 50%,transparent)}
+  .mobile-nav-drawer button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:600 15px 'Plus Jakarta Sans',sans-serif;text-align:left;cursor:pointer}
+  .mobile-nav-drawer button span:last-child{color:var(--mut);font-size:14px}
+  .mobile-nav-drawer button.on,.mobile-nav-drawer button:active{background:color-mix(in srgb,var(--o) 10%,var(--bg2));color:var(--o)}
+  .mobile-nav-drawer button.on span:last-child{color:var(--o)}
+
+  /* Hero */
+  .deck-panel section#home{height:auto !important;min-height:auto !important;padding:0 !important}
+  .deck-panel #home .hero{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;min-height:auto !important;padding:96px 20px 48px !important;gap:28px !important;text-align:center}
+  .deck-panel #home .hero>div:first-child{width:100%;max-width:460px}
+  .deck-panel #home .scene{display:flex !important;order:-1;width:100%;justify-content:center;perspective:none}
+  .deck-panel #home .pt{width:208px !important;height:208px !important;margin:0 auto;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--bg2),var(--card));box-shadow:0 22px 46px -28px color-mix(in srgb,var(--ink) 45%,transparent)}
+  .deck-panel #home .pt .p-body{width:100%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:none !important;mask-image:none !important;transform:none !important}
+  .deck-panel #home .pt .p-head{display:none !important}
+  .deck-panel #home h1{min-height:0 !important;font-size:clamp(30px,8.5vw,42px) !important;line-height:1.12 !important}
+  .deck-panel #home .sub{margin:14px auto 22px !important;max-width:34rem;font-size:15px !important;line-height:1.6 !important}
+  .deck-panel #home .cta{display:flex !important;flex-direction:column !important;width:100%;gap:10px !important}
+  .deck-panel #home .cta .btn{width:100% !important;min-height:44px !important;justify-content:center;padding:12px 20px !important;font-size:15px !important}
+  .deck-panel #home .soc{justify-content:center;margin-top:18px}
+
+  /* About */
+  .deck-panel section#about{padding:56px 20px !important}
+  .deck-panel #about .ab{grid-template-columns:1fr !important;gap:0 !important;height:auto !important}
+  .deck-panel #about .bw{display:none !important}
+  .deck-panel #about .ab h3{margin-bottom:12px !important;font-size:28px !important}
+  .deck-panel #about .ab p{margin-bottom:14px !important;font-size:15px !important;line-height:1.65 !important}
+
+  /* Skills */
+  .deck-panel #skills.skills-dashboard{justify-content:flex-start !important;gap:18px !important;padding:56px 20px !important;overflow:visible !important}
+  .skills-header{flex-direction:column !important;align-items:flex-start !important;gap:10px !important}
+  .skills-intro{margin-top:6px !important;font-size:14px !important;line-height:1.5 !important}
+  .skills-summary-pill{padding:6px 12px !important;font-size:10px !important}
+  .skills-bento{grid-template-columns:1fr !important;gap:14px !important}
+  .skill-group-card{gap:14px !important;padding:18px !important;border-radius:18px !important}
+  .skill-group-head{padding-bottom:12px !important}
+  .skill-group-index{width:26px !important;height:26px !important;font-size:10px !important}
+  .skill-group-head h3{font-size:18px !important}
+  .skill-group-head p{font-size:12px !important}
+  .skill-pill-list{gap:8px !important}
+  .skill-pill{padding:8px 13px !important;font-size:13px !important}
+
+  /* Projects */
+  .deck-panel section#projects{gap:20px !important;padding:56px 20px !important}
+  .deck-panel #projects .pg{display:grid !important;flex:none !important;grid-template-columns:1fr !important;grid-template-rows:auto !important;gap:18px !important;height:auto !important}
+  .deck-panel #projects .pg>.rv{display:block !important;width:100%}
+  .deck-panel #projects .pc{height:auto !important;max-height:none !important;width:100% !important}
+  .deck-panel #projects .pv{aspect-ratio:16 / 9 !important;height:auto !important;width:100%}
+  .deck-panel #projects .pb{gap:10px !important;padding:18px !important}
+  .deck-panel #projects .pb h3{font-size:20px !important}
+  .deck-panel #projects .pb p{display:block !important;font-size:14px !important;line-height:1.55 !important;-webkit-line-clamp:unset !important}
+  .deck-panel #projects .st{gap:6px !important}
+  .deck-panel #projects .st span{padding:4px 10px !important;font-size:11px !important}
+  .deck-panel #projects .pb .btn{min-height:44px !important;padding:10px 18px !important;font-size:13px !important}
+
+  /* Achievements */
+  .deck-panel #achievements{gap:18px !important;padding:56px 20px !important;overflow:visible !important}
+  .deck-panel #achievements .achievement-header{align-items:flex-start !important}
+  .achievement-intro{display:block !important;margin-top:6px !important;font-size:14px !important;line-height:1.5 !important}
+  .achievement-stats-heading{margin-bottom:8px !important}
+  .achievement-stats-heading>.mono{font-size:10px !important}
+  .achievement-stats-heading>span:last-child{max-width:none !important;font-size:9px !important}
+  .achievement-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  .achievement-stat{align-items:flex-start !important;text-align:left !important;gap:3px !important;padding:12px 14px !important;border-radius:14px !important;min-height:44px}
+  .achievement-stat>strong{font-size:20px !important}
+  .achievement-stat-label{font-size:12px !important;white-space:normal !important}
+  .achievement-stat-sub{display:block !important;font-size:10px !important}
+  .achievement-toolbar{width:100% !important;max-width:100% !important;overflow:hidden !important}
+  .achievement-filters{flex-wrap:nowrap !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch;width:100% !important;max-width:100% !important;padding-bottom:4px;scrollbar-width:none}
+  .achievement-filters::-webkit-scrollbar{display:none}
+  .achievement-filter-group{flex-wrap:nowrap !important;gap:6px !important}
+  .achievement-filter-group>.mono{font-size:10px !important;flex-shrink:0}
+  .achievement-filter-group button{flex-shrink:0;min-height:36px;padding:8px 14px !important;font-size:12px !important}
+  .deck-panel #achievements>.milestone-viewport{flex:none !important;height:auto !important;overflow:visible !important}
+  .deck-panel #achievements .milestone-track{display:block !important;height:auto !important;transform:none !important}
+  .deck-panel #achievements .milestone-page{display:grid !important;grid-template-columns:1fr !important;grid-template-rows:auto !important;gap:14px !important;height:auto !important;padding-top:0 !important}
+  .milestone-page::before,.milestone-timeline-node{display:none !important}
+  .deck-panel #achievements .milestone-card{width:100% !important;max-width:none !important;height:auto !important;aspect-ratio:auto !important;padding:18px !important;border-radius:18px !important;gap:8px !important}
+  .milestone-date,.milestone-category{min-height:18px !important;padding:0 !important;font-size:10px !important}
+  .milestone-index{font-size:13px !important}
+  .deck-panel #achievements .milestone-heading{gap:12px !important;margin-top:4px !important;align-items:flex-start}
+  .milestone-image-link{width:84px !important;flex-shrink:0;border-radius:10px !important}
+  .deck-panel #achievements .milestone-card h3{margin-top:0 !important;font-size:18px !important;line-height:1.25 !important}
+  .deck-panel #achievements .milestone-card .milestone-heading .milestone-subtitle{margin-top:4px !important;font-size:12px !important}
+  .deck-panel #achievements .milestone-card .milestone-project-line{margin-top:4px !important;font-size:11px !important;-webkit-line-clamp:unset !important}
+  .milestone-result{margin-top:4px !important;font-size:13px !important}
+  .deck-panel #achievements .milestone-card .milestone-description{display:block !important;margin-top:2px !important;font-size:13px !important;line-height:1.5 !important;-webkit-line-clamp:unset !important}
+  .milestone-details-button{min-height:44px;margin-top:6px !important;padding-top:10px !important;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent) !important;font-size:13px !important}
+
+  /* Modals */
+  dialog,.milestone-dialog,.milestone-dialog-minimal{width:92vw !important;max-width:92vw !important;max-height:85dvh !important;overflow-y:auto !important;border-radius:20px !important;margin:auto !important}
+  dialog .pv{aspect-ratio:16 / 9 !important;height:auto !important}
+  .dm,.milestone-dialog-content,.milestone-dialog-minimal .milestone-dialog-content{padding:20px !important}
+  .dm h3{font-size:24px !important}
+
+  /* Contact */
+  .deck-panel section#contact{padding:56px 20px 48px !important}
+  .deck-panel #contact .ct{grid-template-columns:1fr !important;gap:24px !important}
+  .deck-panel #contact .contact-links{grid-template-columns:1fr !important;gap:10px !important;margin-top:12px !important}
+  .deck-panel #contact .contact-link{grid-template-columns:32px minmax(0,1fr) 16px !important;gap:12px !important;min-height:58px !important;padding:12px 14px !important}
+  .deck-panel #contact .contact-link-index{width:30px !important;height:30px !important;font-size:10px !important}
+  .deck-panel #contact .contact-link-label{font-size:11px !important}
+  .deck-panel #contact .contact-link-value{font-size:13px !important;white-space:normal !important;word-break:break-all !important;overflow-wrap:anywhere !important}
+  .deck-panel #contact .gh-card{padding:24px 20px !important;gap:12px !important}
+  .deck-panel #contact .gh-card h4{font-size:22px !important}
+  .deck-panel #contact .collaborate-button{width:100% !important;min-height:56px !important;height:auto !important;font-size:18px !important}
+
+  /* Footer */
+  .deck-footer{justify-content:center !important;padding:18px 20px !important;text-align:center}
+  .deck-copyright{justify-content:center;flex-wrap:wrap;gap:6px 10px;font-size:11px}
+}
+
+@media(min-width:640px) and (max-width:767px){
+  .deck-panel #home .pt{width:240px !important;height:240px !important}
+  .deck-panel #home .cta{flex-direction:row !important;justify-content:center}
+  .deck-panel #home .cta .btn{width:auto !important}
+}

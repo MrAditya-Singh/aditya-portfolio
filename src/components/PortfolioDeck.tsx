@@ -39,6 +39,7 @@ function canScrollInDirection(target: EventTarget | null, deltaX: number, deltaY
 
 export default function PortfolioDeck() {
   const [activeTab, setActiveTab] = useState<PortfolioTab>("Home");
+  const [isMobile, setIsMobile] = useState(false);
   const activeIndex = nav.findIndex((tab) => tab.label === activeTab);
   const activeIndexRef = useRef(activeIndex);
   const wheelLockUntilRef = useRef(0);
@@ -48,13 +49,55 @@ export default function PortfolioDeck() {
 
   activeIndexRef.current = activeIndex;
 
-  const navigateTo = useCallback((tab: PortfolioTab) => setActiveTab(tab), []);
-  const goToIndex = useCallback((index: number) => {
-    const clamped = Math.max(0, Math.min(nav.length - 1, index));
-    setActiveTab(nav[clamped].label);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
+  const navigateTo = useCallback(
+    (tab: PortfolioTab) => {
+      setActiveTab(tab);
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        const target = nav.find((item) => item.label === tab);
+        if (target) {
+          document.getElementById(target.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    },
+    [],
+  );
+
+  const goToIndex = useCallback(
+    (index: number) => {
+      const clamped = Math.max(0, Math.min(nav.length - 1, index));
+      navigateTo(nav[clamped].label);
+    },
+    [navigateTo],
+  );
+
   useEffect(() => {
+    if (!isMobile) return;
+    const observers: IntersectionObserver[] = [];
+    nav.forEach((tab) => {
+      const section = document.getElementById(tab.id);
+      if (!section) return;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActiveTab(tab.label);
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+      );
+      observer.observe(section);
+      observers.push(observer);
+    });
+    return () => observers.forEach((observer) => observer.disconnect());
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (isMobile) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (
         event.key !== "ArrowLeft" &&
@@ -112,15 +155,17 @@ export default function PortfolioDeck() {
       window.removeEventListener("wheel", onWheel);
       if (wheelResetTimerRef.current) clearTimeout(wheelResetTimerRef.current);
     };
-  }, [goToIndex]);
+  }, [goToIndex, isMobile]);
 
   const handleTouchStart = (event: React.TouchEvent<HTMLElement>) => {
+    if (isMobile) return;
     if (document.querySelector("dialog[open]") || document.querySelector("#in:not(.out)")) return;
     const touch = event.touches[0];
     touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   };
 
   const handleTouchEnd = (event: React.TouchEvent<HTMLElement>) => {
+    if (isMobile) return;
     const start = touchStartRef.current;
     touchStartRef.current = null;
     if (!start) return;
@@ -145,16 +190,16 @@ export default function PortfolioDeck() {
       >
         <div
           className="deck-track"
-          style={{ transform: `translateX(-${(activeIndex * 100) / nav.length}%)` }}
+          style={isMobile ? undefined : { transform: `translateX(-${(activeIndex * 100) / nav.length}%)` }}
         >
           {nav.map((tab) => (
             <div
               className="deck-panel"
               key={tab.id}
-              role="tabpanel"
+              role={isMobile ? undefined : "tabpanel"}
               aria-label={tab.label}
-              aria-hidden={activeTab !== tab.label}
-              inert={activeTab !== tab.label}
+              aria-hidden={isMobile ? undefined : activeTab !== tab.label}
+              inert={isMobile ? undefined : activeTab !== tab.label}
             >
               {tab.label === "Home" && <Hero onNavigate={navigateTo} />}
               {tab.label === "About" && <About />}

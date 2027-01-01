@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { projects, site, type Project } from "@/data/site";
 import Reveal from "./Reveal";
 import Wave from "./Wave";
@@ -16,9 +16,19 @@ export default function Projects() {
   const dlg = useRef<HTMLDialogElement>(null);
   const [sel, setSel] = useState(0);
   const [page, setPage] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   const p = projects[sel];
   const totalPages = Math.ceil(projects.length / 2);
-  const visibleProjects = projects.slice(page * 2, page * 2 + 2);
+  const visibleProjects = isMobile ? projects : projects.slice(page * 2, page * 2 + 2);
 
   const open = (i: number) => {
     setSel(i);
@@ -40,7 +50,7 @@ export default function Projects() {
         </Reveal>
         <div className="pg">
           {visibleProjects.map((x, index) => {
-            const projectIndex = page * 2 + index;
+            const projectIndex = isMobile ? index : page * 2 + index;
             return (
               <Reveal key={x.name}>
                 <div

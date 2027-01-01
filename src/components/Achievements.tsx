@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Reveal from "./Reveal";
 import SlideControls from "./SlideControls";
 
@@ -254,6 +254,15 @@ export default function Achievements() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All");
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<Milestone | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const filteredMilestones = useMemo(
     () =>
@@ -265,10 +274,14 @@ export default function Achievements() {
 
   const pages = useMemo(
     () =>
-      Array.from({ length: Math.ceil(filteredMilestones.length / pageSize) }, (_, index) =>
-        filteredMilestones.slice(index * pageSize, (index + 1) * pageSize),
-      ),
-    [filteredMilestones],
+      isMobile
+        ? filteredMilestones.length
+          ? [filteredMilestones]
+          : []
+        : Array.from({ length: Math.ceil(filteredMilestones.length / pageSize) }, (_, index) =>
+            filteredMilestones.slice(index * pageSize, (index + 1) * pageSize),
+          ),
+    [filteredMilestones, isMobile],
   );
 
   const selectCategory = (category: CategoryFilter) => {
@@ -362,7 +375,7 @@ export default function Achievements() {
       <div className="overflow-hidden milestone-viewport">
         <div
           className="flex milestone-track transition-transform duration-500 ease-out motion-reduce:transition-none"
-          style={{ transform: `translateX(-${page * 100}%)` }}
+          style={isMobile ? undefined : { transform: `translateX(-${page * 100}%)` }}
           aria-live="polite"
         >
           {pages.length ? (

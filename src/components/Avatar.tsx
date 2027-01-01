@@ -9,6 +9,12 @@ export default function Avatar() {
   const body = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
+    if (
+      matchMedia("(pointer: coarse)").matches ||
+      matchMedia("(max-width: 767px)").matches
+    ) {
+      return;
+    }
     let tx = 0, ty = 0, sx = 0, sy = 0, raf = 0;
     const clamp = (v: number) => Math.max(-1, Math.min(1, v));
     const move = (e: PointerEvent) => {
