@@ -55,25 +55,6 @@ export default function Intro() {
 
     wd.innerHTML = Array.from(site.brand).map((c) => `<span class="lt">${c}</span>`).join("");
 
-    /* ── fast mobile intro (< 0.8s) ── */
-    if (matchMedia("(max-width: 767px)").matches) {
-      wd.querySelectorAll<HTMLElement>(".lt").forEach((l) => {
-        l.style.opacity = "1";
-      });
-      wrap.animate(
-        [{ opacity: 0, transform: "scale(0.96)" }, { opacity: 1, transform: "scale(1)" }],
-        { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" }
-      );
-      at(700, finish);
-      return () => {
-        dead = true;
-        timers.forEach(clearTimeout);
-        skip.removeEventListener("click", finish);
-        removeEventListener("keydown", onKey);
-        document.body.style.overflow = "";
-      };
-    }
-
     /* ── particle portrait ── */
     let n = 0, conv = false, convAt = 0, pmx = -999, pmy = -999;
     let X = new Float32Array(0), Y = new Float32Array(0), TX = new Float32Array(0), TY = new Float32Array(0);
